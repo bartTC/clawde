@@ -1,0 +1,87 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "clawde"
+version = "0.1.0"
+description = "Move inline imports (imports inside function bodies) to the top of Python files."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [
+    { name = "Martin Mahner", email = "martin@elephant.house" },
+]
+keywords = ["imports", "refactor", "ast", "lint", "code-quality"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "rich>=13.0",
+]
+
+[project.scripts]
+clawde = "clawde.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/mahner/clawde"
+Repository = "https://github.com/mahner/clawde"
+Issues = "https://github.com/mahner/clawde/issues"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[tool.ruff]
+target-version = "py39"
+lint.select = ["ALL"]
+lint.ignore = [
+    "COM812", # Conflicts with ruff format
+    "D203", # incorrect-blank-line-before-class (conflicts with D211)
+    "D212", # Don't require summary on first line
+    "E501", # Line too long (>88)
+    "ERA001", # Found commented-out code
+    "FBT", # Flake Boolean Trap (don't use arg=True in functions)
+
+]
+
+[tool.ruff.lint.extend-per-file-ignores]
+"tests/*.py" = [
+    "D100", # Missing docstring in public module
+    "D103", # Missing docstring in public function
+    "D104", # Missing docstring in public package
+    "PLR2004", # Magic value used in comparison, consider replacing <int> with a constant variable
+    "S101", # Use of `assert` detected
+    "S603", # `subprocess` call: check for execution of untrusted input
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["-ra", "--strict-markers", "--strict-config"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/clawde"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "src/clawde",
+    "tests",
+    "README.md",
+    "LICENSE",
+    "pyproject.toml",
+]
