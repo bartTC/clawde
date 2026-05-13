@@ -22,12 +22,12 @@ from __future__ import annotations
 
 import argparse
 import ast
+import tomllib
 import warnings
 from collections import defaultdict
 from pathlib import Path
 from typing import NamedTuple
 
-import tomllib
 from rich.console import Console
 from rich.progress import (
     BarColumn,
