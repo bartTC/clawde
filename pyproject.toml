@@ -48,7 +48,7 @@ dev = [
 ]
 
 [tool.ruff]
-target-version = "py39"
+target-version = "py311"
 lint.select = ["ALL"]
 lint.ignore = [
     "COM812", # Conflicts with ruff format
