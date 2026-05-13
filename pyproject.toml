@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "clawde"
-version = "0.1.0"
+version = "0.1.1"
 description = "Move inline imports (imports inside function bodies) to the top of Python files."
 readme = "README.md"
 license = { file = "LICENSE" }
@@ -37,9 +37,9 @@ dependencies = [
 clawde = "clawde.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/mahner/clawde"
-Repository = "https://github.com/mahner/clawde"
-Issues = "https://github.com/mahner/clawde/issues"
+Homepage = "https://github.com/bartTC/clawde"
+Repository = "https://github.com/bartTC/clawde"
+Issues = "https://github.com/bartTC/clawde/issues"
 
 [dependency-groups]
 dev = [
